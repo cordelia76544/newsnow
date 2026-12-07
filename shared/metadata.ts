@@ -50,7 +50,7 @@ export const metadata: Metadata = typeSafeObjectFromEntries(typeSafeObjectEntrie
     case "focus":
       return [k, {
         name: v.zh,
-        sources: [] as SourceID[],
+        sources: ["github","bilibili","bilibili-hot-video","sspai","coolapk","v2ex-share","tieba","pcbeta","ithome"] as SourceID[],
       }]
     case "hottest":
       return [k, {
