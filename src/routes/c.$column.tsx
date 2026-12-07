@@ -3,6 +3,9 @@ import { Column } from "~/components/column"
 
 export const Route = createFileRoute("/c/$column")({
   component: SectionComponent,
+  beforeLoad: ({ params }) => {
+    if (params.column !== "focus") throw redirect({ to: "/", replace: true })
+  },
   params: {
     parse: (params) => {
       const column = fixedColumnIds.find(x => x === params.column.toLowerCase())

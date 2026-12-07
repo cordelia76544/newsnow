@@ -13,6 +13,15 @@ const Time = {
 }
 
 export const originSources = {
+  "nodeseek": {
+    name: "NodeSeek",
+    home: "https://www.nodeseek.com/",
+    color: "slate",
+    column: "tech",
+    sub: {
+      hottest: { title: "热门帖", type: "hottest" },
+    },
+  },
   "v2ex": {
     name: "V2EX",
     color: "slate",
@@ -306,7 +315,6 @@ export const originSources = {
       },
       "hot-video": {
         title: "热门视频",
-        disable: "cf",
         column: "china",
         type: "hottest",
       },
