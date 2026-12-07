@@ -35,6 +35,16 @@ function createPrimitiveMetadataAtom(
 const initialMetadata = typeSafeObjectFromEntries(typeSafeObjectEntries(metadata)
   .filter(([id]) => fixedColumnIds.includes(id as any))
   .map(([id, val]) => [id, val.sources] as [FixedColumnID, SourceID[]]))
+function restoreFocus(ids: SourceID[]) {
+  const kept = ids.filter(id => sources[id]).map(id => sources[id].redirect ?? id)
+  // Migrate saved lists that still include a retired feed on Pages.
+  if (!ids.some(id => !sources[id] && /^(bilibili|pcbeta)(-|$)/.test(id))) return kept
+  const ordered = kept.filter(id => !["v2ex-share", "cls-hot", "wallstreetcn-hot"].includes(id))
+  ordered.splice(2, 0, "v2ex-share")
+  ordered.push("cls-hot", "wallstreetcn-hot")
+  return ordered
+}
+
 export function preprocessMetadata(target: PrimitiveMetadata) {
   return {
     data: {
@@ -43,7 +53,7 @@ export function preprocessMetadata(target: PrimitiveMetadata) {
         typeSafeObjectEntries(target.data)
           .filter(([id]) => initialMetadata[id])
           .map(([id, s]) => {
-            if (id === "focus") return [id, s.filter(k => sources[k]).map(k => sources[k].redirect ?? k)]
+            if (id === "focus") return [id, restoreFocus(s)]
             return [id, initialMetadata[id]]
           }),
       ),

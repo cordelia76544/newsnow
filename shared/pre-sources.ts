@@ -193,6 +193,7 @@ export const originSources = {
     home: "https://china.cankaoxiaoxi.com",
   },
   "pcbeta": {
+    disable: "cf",
     name: "远景论坛",
     color: "blue",
     column: "tech",
@@ -304,6 +305,7 @@ export const originSources = {
     },
   },
   "bilibili": {
+    disable: "cf",
     name: "哔哩哔哩",
     color: "blue",
     home: "https://www.bilibili.com",
